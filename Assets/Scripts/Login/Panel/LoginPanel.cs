@@ -57,6 +57,15 @@ public class LoginPanel : BasePanel
                 LoginMgr.Instance.SaveLoginData();
 
                 //根据服务器信息来进行判断显示哪个面板
+                if (LoginMgr.Instance.LoginData.frontServerID != -1)
+                {
+                    //如果从来没选择过服务器，ID为-1时，需要直接打开选服面板
+                }
+                else
+                {
+                    //打开服务器面板
+                    UIManager.Instance.ShowPanel<ServerPanel>();
+                }
 
                 //隐藏自己
                 UIManager.Instance.HidePanel<LoginPanel>();

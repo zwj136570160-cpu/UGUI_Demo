@@ -16,4 +16,6 @@ public class LoginData
     public bool autoLogin;
 
     //服务器相关
+    //-1代表没有选择过服务器
+    public int frontServerID = -1;
 }
