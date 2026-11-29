@@ -10,10 +10,17 @@ public class LoginMgr
     //公共属性 方便外面获取
     public LoginData LoginData => loginData;
 
+    //注册数据
+    private RegisterData registerData;
+    public RegisterData RegisterData => registerData;
+
     private LoginMgr() 
     {
         //直接通过Json管理器 来读取对应数据
         loginData = JsonMgr.Instance.LoadData<LoginData>("LoginData");
+
+        //读取注册数据
+        registerData = JsonMgr.Instance.LoadData<RegisterData>("RegisterData");
     }
 
     #region 登陆数据
@@ -21,6 +28,46 @@ public class LoginMgr
     public void SaveLoginData()
     {
         JsonMgr.Instance.SaveData(loginData, "LoginData");
+    }
+    #endregion
+
+    #region 注册数据
+    //存储注册数据
+    public void SaveRegisterData()
+    {
+        JsonMgr.Instance.SaveData(registerData, "RegisterData");
+    }
+    //注册方法
+    public bool RegisterUser(string userName, string passWord)
+    {
+        //判断是否已经存在
+        if (registerData.registerInfo.ContainsKey(userName))
+        {
+            return false;
+        }
+        //如果不存在 证明可以注册
+        //存储新用户名和密码
+        registerData.registerInfo.Add(userName, passWord);
+        //本地存储
+        SaveRegisterData();
+
+        //注册成功
+        return true;
+    }
+
+    //验证用户名、密码是否合法
+    public bool CheckInfo(string userNmae, string passWord)
+    {
+        if (registerData.registerInfo.ContainsKey(userNmae))
+        {
+            //如果密码相同，证明 验证成功
+            if (registerData.registerInfo[userNmae] == passWord)
+            {
+                return true;
+            }
+        }
+        //用户名和密码不合法
+        return false;
     }
     #endregion
 }

@@ -25,6 +25,7 @@ public class LoginPanel : BasePanel
         btnRegister.onClick.AddListener(() =>
         {
             //显示注册面板
+            UIManager.Instance.ShowPanel<RegisterPanel>();
 
             //隐藏自己
             UIManager.Instance.HidePanel<LoginPanel>();
@@ -34,6 +35,37 @@ public class LoginPanel : BasePanel
         btnSure.onClick.AddListener(() =>
         {
             //点击登陆后 要验证用户名密码 是否正确
+            //判断是否合法
+            if (inputPW.text.Length <= 6 || inputUN.text.Length <= 6)
+            {
+                //提示不合法
+                TipPanel panel = UIManager.Instance.ShowPanel<TipPanel>();
+                //改变提示面板上提示的内容
+                panel.ChangeInfo("账号和密码都必须大于6位");
+            }
+
+            //验证用户名和密码是否通过
+            if (LoginMgr.Instance.CheckInfo(inputUN.text, inputPW.text))
+            {
+                //登录成功
+
+                //记录数据
+                LoginMgr.Instance.LoginData.userName = inputUN.text;
+                LoginMgr.Instance.LoginData.passWord = inputPW.text;
+                LoginMgr.Instance.LoginData.remeberPw = togPW.isOn;
+                LoginMgr.Instance.LoginData.autoLogin = togAuto.isOn;
+                LoginMgr.Instance.SaveLoginData();
+
+                //根据服务器信息来进行判断显示哪个面板
+
+                //隐藏自己
+                UIManager.Instance.HidePanel<LoginPanel>();
+            }
+            else
+            {
+                //登录失败
+                UIManager.Instance.ShowPanel<TipPanel>().ChangeInfo("账号或密码错误");
+            }
         });
 
         //点击记住密码
@@ -79,5 +111,16 @@ public class LoginPanel : BasePanel
         {
             //自动验证账号密码相关
         }
+    }
+
+    /// <summary>
+    /// 提供给外部快捷设置用户名和密码的方法
+    /// </summary>
+    /// <param name="userName"></param>
+    /// <param name="passWord"></param>
+    public void SetInfo(string userName, string passWord)
+    {
+        inputUN.text = userName;
+        inputPW.text = passWord;
     }
 }
