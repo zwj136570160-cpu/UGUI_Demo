@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class LoginMgr
@@ -14,13 +15,20 @@ public class LoginMgr
     private RegisterData registerData;
     public RegisterData RegisterData => registerData;
 
-    private LoginMgr() 
+    //所有服务器数据
+    private List<ServerInfo> serverData;
+    public List<ServerInfo> ServerData => serverData;
+
+    private LoginMgr()
     {
         //直接通过Json管理器 来读取对应数据
         loginData = JsonMgr.Instance.LoadData<LoginData>("LoginData");
 
         //读取注册数据
         registerData = JsonMgr.Instance.LoadData<RegisterData>("RegisterData");
+
+        //读取服务器数据
+        serverData = JsonMgr.Instance.LoadData<List<ServerInfo>>("ServerInfo");
     }
 
     #region 登陆数据
