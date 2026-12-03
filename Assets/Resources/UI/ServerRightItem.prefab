@@ -91,6 +91,7 @@ GameObject:
   - component: {fileID: 335514997114400158}
   - component: {fileID: 5269118920638932358}
   - component: {fileID: 8938923397803720826}
+  - component: {fileID: -3315500559216041121}
   m_Layer: 5
   m_Name: ServerRightItem
   m_TagString: Untagged
@@ -202,6 +203,22 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &-3315500559216041121
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4415115523470373215}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5683dc26ec2a1704eb9831a68c4841c4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ServerRightItem
+  btnSelf: {fileID: 8938923397803720826}
+  imgNew: {fileID: 8662966151372333588}
+  imgState: {fileID: 1851393619581844532}
+  txtName: {fileID: 3210203007033267556}
 --- !u!1 &8400681121890660697
 GameObject:
   m_ObjectHideFlags: 0

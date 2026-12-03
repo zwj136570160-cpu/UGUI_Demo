@@ -36,11 +36,16 @@ public class RegisterPanel : BasePanel
             //注册账号密码
             else if (LoginMgr.Instance.RegisterUser(inputUN.text, inputPW.text))
             {
+                //清理登录数据 用于新注册账号的数据 避免残留数据影响新注册账号的使用
+                LoginMgr.Instance.ClearLoginData();
+
                 //注册成功
                 //显示登陆面板
                 LoginPanel loginPanel = UIManager.Instance.ShowPanel<LoginPanel>();
                 //更新登陆面板上的用户名和密码
                 loginPanel.SetInfo(inputUN.text, inputPW.text);
+
+                
 
                 //隐藏自己
                 UIManager.Instance.HidePanel<RegisterPanel>();

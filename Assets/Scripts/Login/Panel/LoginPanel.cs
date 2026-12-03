@@ -57,9 +57,10 @@ public class LoginPanel : BasePanel
                 LoginMgr.Instance.SaveLoginData();
 
                 //根据服务器信息来进行判断显示哪个面板
-                if (LoginMgr.Instance.LoginData.frontServerID != -1)
+                if (LoginMgr.Instance.LoginData.frontServerID <= 0)
                 {
                     //如果从来没选择过服务器，ID为-1时，需要直接打开选服面板
+                    UIManager.Instance.ShowPanel<ChooseServerPanel>();
                 }
                 else
                 {
@@ -119,6 +120,29 @@ public class LoginPanel : BasePanel
         if(togAuto.isOn)
         {
             //自动验证账号密码相关
+            //验证用户名和密码是否通过
+            if (LoginMgr.Instance.CheckInfo(inputUN.text, inputPW.text))
+            {
+                //根据服务器信息来进行判断显示哪个面板
+                if (LoginMgr.Instance.LoginData.frontServerID <= 0)
+                {
+                    //如果从来没选择过服务器，ID为-1时，需要直接打开选服面板
+                    UIManager.Instance.ShowPanel<ChooseServerPanel>();
+                }
+                else
+                {
+                    //打开服务器面板
+                    UIManager.Instance.ShowPanel<ServerPanel>();
+                }
+
+                //隐藏自己
+                UIManager.Instance.HidePanel<LoginPanel>(false);
+            }
+            else
+            {
+                TipPanel panel = UIManager.Instance.ShowPanel<TipPanel>();
+                panel.ChangeInfo("账号或密码错误");
+            }
         }
     }
 

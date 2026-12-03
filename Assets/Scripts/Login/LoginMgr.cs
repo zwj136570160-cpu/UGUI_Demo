@@ -37,6 +37,16 @@ public class LoginMgr
     {
         JsonMgr.Instance.SaveData(loginData, "LoginData");
     }
+
+    /// <summary>
+    /// 注册成功后 清理登录数据
+    /// </summary>
+    public void ClearLoginData()
+    {
+        loginData.remeberPw = false;
+        loginData.autoLogin = false;
+        loginData.frontServerID = 0;
+    }
     #endregion
 
     #region 注册数据
